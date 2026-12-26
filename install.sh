@@ -30,12 +30,3 @@ if command -v claude >/dev/null; then
 else
   echo "claude not on PATH, skipping the superpowers plugin"
 fi
-
-# Claude Code deletes transcripts after 30 days by default. Keep at least 200 (6+ months).
-settings="$HOME/.claude/settings.json"
-[ -s "$settings" ] || (umask 077 && echo '{}' > "$settings")
-if updated="$(jq 'if (.cleanupPeriodDays // 0) < 200 then .cleanupPeriodDays = 200 else . end' "$settings")"; then
-  printf '%s\n' "$updated" > "$settings"
-else
-  echo "WARN: could not set cleanupPeriodDays in $settings"
-fi
