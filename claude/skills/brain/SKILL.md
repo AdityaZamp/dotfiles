@@ -64,4 +64,4 @@ Ask: "Would I include this in a prompt for a *different* task?"
 ## Maintenance
 
 - Extend an overlapping note instead of adding a second one.
-- `~/brain` is not in git, so a deleted note is gone. Propose deletions, merges and corrections to existing text, and wait for my approval. New notes and additions need none.
+- `~/brain` is shared, so a deletion reaches every workspace. Propose deletions, merges and corrections to existing text, and wait for my approval. New notes and additions need none.

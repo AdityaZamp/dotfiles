@@ -49,7 +49,7 @@ Skill lessons stay in `~/brain/workflow/skill-<name>.md`, or in the project's au
 
 ### 6. Apply changes
 
-`~/brain` and auto-memory are not in git, so a deleted note is gone and there is no diff to review. List every deletion, merge and rewrite, and wait for my approval before applying any of them. Then apply only what I approved.
+A deletion in `~/brain` reaches every workspace, and auto-memory is not in git, so a note deleted there is gone. There is no diff to review. List every deletion, merge and rewrite, and wait for my approval before applying any of them. Then apply only what I approved.
 
 - **Outdated notes**: Update or delete
 - **Redundant notes**: Merge into the stronger note, delete the weaker
