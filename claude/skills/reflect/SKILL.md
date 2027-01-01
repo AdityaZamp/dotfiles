@@ -30,7 +30,7 @@ Not everything belongs in the brain. Route each learning to where it will have t
 
 ### Structural enforcement check
 
-Before routing a learning to `~/brain/`, ask: can this be a lint rule, script, metadata flag, or runtime check? If yes, save the note now and list the mechanism under Structural as a suggestion. See `~/brain/principles/encode-lessons-in-structure.md`.
+Before routing a learning to `~/brain/`, ask: can this be a lint rule, script, metadata flag, or runtime check? If yes, save the note now and file the mechanism as a todo (see Backlog items), so it gets built. The note can go once it exists. See `~/brain/principles/encode-lessons-in-structure.md`.
 
 ### Brain files (`~/brain/`)
 
@@ -53,7 +53,7 @@ Follow-up work that can't be done during reflection — bugs, non-trivial rewrit
 ```
 ## Reflect Summary
 - Saved: [notes and memories created/updated, one-line each]
-- Needs your yes: [deletions, merges, wrong rules or skills, one-line each]
+- Needs your yes: [deletions, merges, corrections, wrong rules or skills, one-line each]
 - Structural: [rules/scripts/checks suggested]
 - Todos: [follow-up items filed]
 ```

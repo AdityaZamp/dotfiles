@@ -45,7 +45,7 @@ Present the user with a consolidated summary. See `references/agents.md` for the
 
 ### 5. Route skill-specific learnings
 
-Check all reports for findings that belong in skill files, not `~/brain/`. Read the skill first to avoid duplication, then propose the edit. Skills linked from my dotfiles live in a **public** repo, so an edit there is one commit away from being published. Show me the proposed wording first, and keep company, customer and project details out of it.
+Skill lessons stay in `~/brain/workflow/skill-<name>.md`, or in the project's auto-memory when the skill belongs to one repo. Don't move them into the skill. Edit a rule or skill only when its current text is wrong, because rules win over notes. Those files live in my **public** dotfiles repo, so show me the wording first and keep company, customer and project details out of it.
 
 ### 6. Apply changes
 
