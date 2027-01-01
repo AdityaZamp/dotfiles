@@ -26,4 +26,4 @@ For each Greptile comment:
 - **Genuine**: fix it, push, and reply saying what changed.
 - **Not genuine**: don't change the code. Reply with the concrete reason and evidence, then resolve the thread.
 
-After pushing fixes or pushback, re-tag Greptile with exactly `@greptileai re-review`.
+After pushing fixes or pushback, re-tag Greptile with exactly `@greptileai re-review` only if its latest confidence score is below 4/5 or I ask. Each re-review costs money.

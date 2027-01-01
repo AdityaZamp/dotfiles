@@ -52,8 +52,9 @@ When step 1 found an existing ticket, record it on the branch the same way (step
 | Ticket just created, nothing written yet          | `Todo`        |
 | First code edit for this work                     | `In Progress` |
 | PR raised (`gh pr create` succeeded)              | `In Review`   |
+| PR merged, confirmed on GitHub                    | `Done`        |
 
-Statuses only move forward along that table. A ticket already `In Review` stays there while I address review comments. `Done` comes from the PR merging through Linear's GitHub integration, so leave it to that.
+Statuses only move forward along that table. A ticket already `In Review` stays there while I address review comments. Merging does not move the ticket by itself. When I say a PR merged, confirm it with `gh pr view <n> --json state,mergedAt`, then move every ticket it closes to `Done`.
 
 When the PR is raised:
 
