@@ -63,5 +63,5 @@ Ask: "Would I include this in a prompt for a *different* task?"
 
 ## Maintenance
 
-- Delete outdated or subsumed notes.
-- Merge overlapping notes before adding new ones.
+- Extend an overlapping note instead of adding a second one.
+- `~/brain` is not in git, so a deleted note is gone. Propose deletions and merges, and wait for my approval.

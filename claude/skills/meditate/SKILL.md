@@ -13,9 +13,11 @@ description: >-
 
 ### 1. Build snapshots
 
+Run `mktemp -d` and note the path it prints. Variables do not survive between Bash calls, so write that path out in place of `<tmp>` in every command and agent prompt below.
+
 ```bash
-sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/brain/ /tmp/brain-snapshot.md
-sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/.claude/skills/ /tmp/skills-snapshot.md
+sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/brain/ <tmp>/brain-snapshot.md
+sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/.claude/skills/ <tmp>/skills-snapshot.md
 ```
 
 Files are delimited with `=== path/to/file.md ===` headers. Also locate the auto-memory directory (`~/.claude/projects/<project>/memory/`).
@@ -62,7 +64,7 @@ Check all reports for findings that belong in skill files, not `~/brain/`. Read 
 
 ### 7. Housekeep
 
-Update `~/brain/index.md` for any files added or removed.
+Update `~/brain/index.md` for any files added or removed. Delete `<tmp>`.
 
 ## Summary
 

@@ -24,7 +24,9 @@ done
 
 # Brain: notes shared by every repo. Copied once, never linked, because this repo is public and the notes are not.
 if [ ! -e "$HOME/brain" ]; then
-  cp -r "$DOTFILES/claude/brain" "$HOME/brain"
+  rm -rf "$HOME/.brain.tmp"
+  cp -r "$DOTFILES/claude/brain" "$HOME/.brain.tmp"
+  mv "$HOME/.brain.tmp" "$HOME/brain" # so a copy cut short is retried, not kept
 fi
 # A rule that points at the index, so every session loads it without a hook.
 link "$HOME/brain/index.md" "$HOME/.claude/rules/brain-index.md"

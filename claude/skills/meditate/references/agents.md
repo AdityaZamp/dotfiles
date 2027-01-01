@@ -5,7 +5,7 @@ All agents are spawned as `subagent_type: "general-purpose"`. All agents are **r
 ## Common prompt inclusions
 
 Every agent prompt should include:
-- Brain snapshot path: `/tmp/brain-snapshot.md` — Read this one file for all brain content
+- Brain snapshot path: `<tmp>/brain-snapshot.md` — Read this one file for all brain content
 - Brain vault path: `~/brain/`
 - Use Glob/Grep only for **codebase verification**, not for reading brain or skill files
 - Return a structured markdown report
@@ -16,13 +16,13 @@ Every agent prompt should include:
 
 Prompt spec:
 
-- Read `/tmp/brain-snapshot.md` and parse it to build a wikilink map — no individual brain file reads needed
+- Read `<tmp>/brain-snapshot.md` and parse it to build a wikilink map — no individual brain file reads needed
 - Use the file headers (`=== path ===`) as the on-disk file list for orphan detection
 - Cross-reference each note against the current codebase state (check if referenced files, patterns, tools, or decisions still exist) — the only part that requires Read/Grep/Glob calls
 - Flag notes as:
-  - **Outdated**: References code, tools, patterns, or decisions that no longer exist or have changed
+  - **Outdated**: References code, tools, patterns, or decisions that no longer exist or have changed. The brain covers every repo, so if a note is about one that is not open here, report it as "not verifiable from here", never as outdated
   - **Redundant**: Says the same thing as another note
-  - **Low-value**: Fails the test: "Would Claude reliably get this wrong without this note, AND does it come up often or cause real damage?" If not both, flag it.
+  - **Low-value**: Fails the test: "Would Claude reliably get this wrong without it, OR does it come up often, OR does getting it wrong cause real damage?" Flag it only if all three are no.
   - **Verbose**: Could convey the same information in fewer words
   - **Orphaned**: Exists on disk but is not linked from any index or other brain file
 - **Audit CLAUDE.md**: Flag sections that are outdated, redundant with brain notes or skill instructions, or could be condensed. Check that instructions match actual project structure.
@@ -33,7 +33,7 @@ Prompt spec:
 
 ## Reviewer
 
-**Inputs:** brain snapshot, skills snapshot (`/tmp/skills-snapshot.md`), auditor report, `~/brain/principles.md`.
+**Inputs:** brain snapshot, skills snapshot (`<tmp>/skills-snapshot.md`), auditor report, `~/brain/principles.md`.
 
 Single agent that combines synthesis, distillation, and skill review in one pass. Produces three report sections.
 

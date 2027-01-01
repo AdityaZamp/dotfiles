@@ -37,6 +37,10 @@ def extract_messages(fpath: str) -> list[str]:
             except (json.JSONDecodeError, ValueError):
                 continue
 
+            # Claude wrote the compaction summary, though it is stored as a user message.
+            if d.get("isCompactSummary"):
+                continue
+
             msg_type = d.get("type", "")
             msg = d.get("message", {})
             if not isinstance(msg, dict):
@@ -53,10 +57,14 @@ def extract_messages(fpath: str) -> list[str]:
 
             for t in texts:
                 clean = t.strip()
-                if not clean or len(clean) <= 10:
+                # Short user replies ("no", "revert it") are often the corrections we want.
+                if not clean or (msg_type == "assistant" and len(clean) <= 10):
                     continue
                 # Skip system-reminder-only messages
                 if clean.startswith("<system-reminder>") and clean.endswith("</system-reminder>"):
+                    continue
+
+                if clean.startswith("<task-notification>"):
                     continue
 
                 if msg_type == "user" and not d.get("isMeta"):

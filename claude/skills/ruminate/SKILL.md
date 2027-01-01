@@ -13,22 +13,26 @@ Mine conversation history for brain-worthy knowledge that was never captured. Co
 
 ### 1. Read the brain
 
-Build a brain snapshot: `sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/brain/ /tmp/brain-snapshot-ruminate.md`. Pass the snapshot path to each analysis agent. This avoids loading the full brain into the ruminate orchestrator's context.
+Run `mktemp -d` and note the path it prints. Variables do not survive between Bash calls, so write that path out in place of `<tmp>` in every command and agent prompt below.
+
+Build a brain snapshot: `sh ~/.claude/skills/meditate/scripts/snapshot.sh ~/brain/ <tmp>/brain-snapshot.md`. Pass the snapshot path to each analysis agent. This avoids loading the full brain into the ruminate orchestrator's context.
 
 ### 2. Locate conversations
 
 Find the project conversation directory:
 
 ```
-~/.claude/projects/-<cwd-with-dashes-replacing-slashes>/
+~/.claude/projects/<cwd-with-dashes-replacing-slashes>/
 ```
+
+For `/home/me/app` that is `-home-me-app`. Confirm it with `ls ~/.claude/projects`.
 
 ### 3. Extract conversations
 
 Run the extraction script to parse JSONL conversation files into readable text and split into batches:
 
 ```bash
-python3 ~/.claude/skills/ruminate/scripts/extract-conversations.py "$CONV_DIR" "$OUT_DIR" --batches N
+python3 ~/.claude/skills/ruminate/scripts/extract-conversations.py <conversation-dir> <tmp>/out --batches N
 ```
 
 Choose N based on the number of conversations found: ~1 batch per 20 conversations, minimum 2, maximum 10.
@@ -39,9 +43,9 @@ Spawn N agents with the Agent tool (one per batch), each with `subagent_type: ge
 
 Each agent's prompt should include:
 
-- The batch manifest path (`$OUT_DIR/batches/batch_N.txt`)
-- The output path (`$OUT_DIR/findings_N.md`)
-- The list of topics **already captured** in the brain (compiled from step 1) — so agents skip known knowledge
+- The batch manifest path (`<tmp>/out/batches/batch_N.txt`)
+- The output path (`<tmp>/out/findings_N.md`)
+- The list of topics **already captured** in the brain (compiled from step 1) or in this project's auto-memory (`<conversation-dir>/memory/`) — so agents skip known knowledge
 - Instructions to extract from each conversation:
   - **User corrections**: times the user corrected the assistant's approach, code, or understanding
   - **Recurring preferences**: things the user explicitly asked for or pushed back on repeatedly
@@ -54,7 +58,7 @@ Agents write structured findings to their output files.
 
 ### 5. Synthesize
 
-After all agents complete, read all findings files. Cross-reference with existing brain content. Deduplicate across batches.
+After all agents complete, read all findings files. Cross-reference with existing brain content and this project's auto-memory. Deduplicate across batches.
 
 **Filter by frequency and impact.** Most findings won't be worth adding. Apply these filters before presenting:
 
@@ -68,6 +72,8 @@ After all agents complete, read all findings files. Cross-reference with existin
 
 Present findings to the user in a table with columns: finding, frequency/evidence, and proposed action. Be honest about which findings are one-offs vs. recurring patterns — let the user decide what's worth adding.
 
+**Route repo-specific facts.** A fact about one repo goes to that project's auto-memory, not the brain, and never to both.
+
 **Route skill-specific learnings.** Check if any findings are about how a specific skill should work — its process, prompts, edge cases, or troubleshooting. Read the skill first to avoid duplicating or contradicting existing content, then propose the edit. Skills linked from my dotfiles live in a **public** repo, so an edit there is one commit away from being published. Show me the proposed wording first, and keep company, customer and project details out of it.
 
 Apply only the changes the user approves. Follow brain writing conventions:
@@ -79,10 +85,10 @@ Apply only the changes the user approves. Follow brain writing conventions:
 
 ### 7. Clean up
 
-Remove the temporary extraction directory:
+The extracted text is private. Delete it, then check that it is gone:
 
 ```bash
-rm -rf "$OUT_DIR"
+rm -rf <tmp>
 ```
 
 ## Guidelines
