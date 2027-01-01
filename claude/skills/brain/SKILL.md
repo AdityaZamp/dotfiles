@@ -58,10 +58,10 @@ Ask: "Would I include this in a prompt for a *different* task?"
 - **Yes** -> write to `~/brain/`. It's durable knowledge.
 - **Only in this repo** -> save it to this project's auto-memory instead.
 - **No, it's plan-specific** -> update the plan's docs instead.
-- **No, it's a skill issue** -> propose an edit to the skill file.
+- **It's about one skill** -> a note named after it, `~/brain/workflow/skill-<name>.md`. For a skill that belongs to one repo, use that project's auto-memory. If the skill's own text is wrong, propose the edit to me instead, because rules and skills win over notes.
 - **No, it needs follow-up work** -> file a todo.
 
 ## Maintenance
 
 - Extend an overlapping note instead of adding a second one.
-- `~/brain` is not in git, so a deleted note is gone. Propose deletions and merges, and wait for my approval.
+- `~/brain` is not in git, so a deleted note is gone. Propose deletions, merges and corrections to existing text, and wait for my approval. New notes and additions need none.
