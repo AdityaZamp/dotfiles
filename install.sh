@@ -26,23 +26,29 @@ done
 if [ ! -e "$HOME/brain" ]; then
   rm -rf "$HOME/.brain.tmp"
   cp -r "$DOTFILES/claude/brain" "$HOME/.brain.tmp"
+  rm -rf "$HOME/.claude/reflect/brain.git" # join again as new, or the next sync would delete my notes in every workspace
   mv "$HOME/.brain.tmp" "$HOME/brain" # so a copy cut short is retried, not kept
 fi
 # A rule that points at the index, so every session loads it without a hook.
 link "$HOME/brain/index.md" "$HOME/.claude/rules/brain-index.md"
 
-# Run /reflect when a chat ends. Merged into settings.json, because that file also holds settings from other tools.
+# Hooks: get the newest notes when a chat starts, run /reflect when it ends.
+# Merged into settings.json, because that file also holds settings from other tools.
 SETTINGS="$HOME/.claude/settings.json"
-REFLECT_HOOK='$HOME/.claude/hooks/reflect-on-exit.sh'
 [ -s "$SETTINGS" ] || echo '{}' >"$SETTINGS"
-if ! grep -qF 'hooks/reflect-on-exit.sh' "$SETTINGS"; then
-  if jq --arg cmd "$REFLECT_HOOK" '.hooks.SessionEnd += [{hooks: [{type: "command", command: $cmd}]}]' "$SETTINGS" >"$SETTINGS.tmp"; then
+add_hook() {
+  local event="$1" script="$2" matcher="$3"
+  ! grep -qF "hooks/$script" "$SETTINGS" || return 0
+  if jq --arg event "$event" --arg cmd "\$HOME/.claude/hooks/$script" --arg matcher "$matcher" \
+    '.hooks[$event] += [{matcher: $matcher, hooks: [{type: "command", command: $cmd}]}]' "$SETTINGS" >"$SETTINGS.tmp"; then
     cat "$SETTINGS.tmp" >"$SETTINGS" # keeps the file's permissions
   else
-    echo "could not add the reflect hook to settings.json"
+    echo "could not add the $script hook to settings.json"
   fi
   rm -f "$SETTINGS.tmp"
-fi
+}
+add_hook SessionStart brain-sync.sh "startup|resume"
+add_hook SessionEnd reflect-on-exit.sh ""
 
 # Superpowers plugin, so every session starts with its skills. Both commands are no-ops when already done.
 if command -v claude >/dev/null; then

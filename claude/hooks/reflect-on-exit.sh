@@ -9,13 +9,18 @@ STATE="${REFLECT_STATE:-$HOME/.claude/reflect}"
 EXTRACT="$HOME/.claude/skills/ruminate/scripts/extract-conversations.py"
 
 if [ "${1:-}" != "--run" ]; then
-  [ -z "${REFLECT_CHILD:-}" ] && [ ! -e "$STATE/off" ] || exit 0
+  [ -z "${REFLECT_CHILD:-}" ] || exit 0
   mkdir -p "$STATE/seen" "$STATE/backups"
   input="$(cat)"
   # Claude Code is closing, so hand over to a process that outlives it.
   setsid nohup "$0" --run "$input" </dev/null >>"$STATE/errors.log" 2>&1 &
   exit 0
 fi
+
+# Share notes saved during the chat, even when there is nothing to reflect on.
+SYNC="$(dirname "$(readlink -f "$0")")/brain-sync.sh" # full path, because the script changes folder
+trap '"$SYNC" || true' EXIT
+[ ! -e "$STATE/off" ] || exit 0
 
 field() { jq -r ".$1 // empty" <<<"$2"; }
 id="$(field session_id "$2")"
@@ -33,7 +38,7 @@ exec 9>"$STATE/lock"
 flock -w 7200 9 || { echo "$(date '+%Y-%m-%d %H:%M') gave up waiting for another reflect run: $id"; exit 0; }
 
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+trap 'cd /; rm -rf "$tmp"; "$SYNC" || true' EXIT
 mkdir "$tmp/in"
 ln -s "$transcript" "$tmp/in/$id.jsonl"
 python3 "$EXTRACT" "$tmp/in" "$tmp/out" --batches 1 >/dev/null 2>&1
@@ -44,7 +49,10 @@ chat="$(find "$tmp/out" -maxdepth 1 -name '*.txt' | head -1)"
 count="$(grep -c '^\[USER\]' "$chat" || true)"
 [ "$count" -gt "$(cat "$STATE/seen/$id" 2>/dev/null || echo 0)" ] || exit 0
 
-# Notes are not in git, so this is the only undo.
+# Start from the newest notes, so this run does not save what another workspace already learned.
+"$SYNC" || true
+
+# Project notes are not in git, so this is their only undo.
 backup="$STATE/backups/$(date '+%Y%m%d-%H%M%S')-$id.tgz"
 dirs=("$HOME/brain")
 [ ! -d "$memory" ] || dirs+=("$memory")
