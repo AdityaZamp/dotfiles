@@ -22,6 +22,13 @@ for kind in rules skills agents; do
   done
 done
 
+# Brain: notes shared by every repo. Copied once, never linked, because this repo is public and the notes are not.
+if [ ! -e "$HOME/brain" ]; then
+  cp -r "$DOTFILES/claude/brain" "$HOME/brain"
+fi
+# A rule that points at the index, so every session loads it without a hook.
+link "$HOME/brain/index.md" "$HOME/.claude/rules/brain-index.md"
+
 # Superpowers plugin, so every session starts with its skills. Both commands are no-ops when already done.
 if command -v claude >/dev/null; then
   claude plugin marketplace add anthropics/claude-plugins-official </dev/null >/dev/null &&
