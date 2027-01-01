@@ -43,6 +43,13 @@ def extract_messages(fpath: str) -> list[str]:
 
             msg_type = d.get("type", "")
             msg = d.get("message", {})
+            # Typed while Claude was working: stored as an attachment, not a user message.
+            queued = d.get("attachment")
+            if isinstance(queued, dict) and queued.get("type") == "queued_command":
+                origin = queued.get("origin")
+                if not isinstance(origin, dict) or origin.get("kind") != "human":
+                    continue
+                msg_type, msg = "user", {"content": queued.get("prompt", "")}
             if not isinstance(msg, dict):
                 continue
 
