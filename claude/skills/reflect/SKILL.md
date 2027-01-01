@@ -7,7 +7,7 @@ description: >-
 
 # Reflect
 
-Review the conversation and persist learnings — to `~/brain/`, to skill files, or as structural enforcement.
+Review the conversation and persist learnings — to `~/brain/` or the project's auto-memory. Save new notes and additions without asking, then show the summary.
 
 ## Process
 
@@ -30,7 +30,7 @@ Not everything belongs in the brain. Route each learning to where it will have t
 
 ### Structural enforcement check
 
-Before routing a learning to `~/brain/`, ask: can this be a lint rule, script, metadata flag, or runtime check? If yes, encode it structurally and skip the brain note. See `~/brain/principles/encode-lessons-in-structure.md`.
+Before routing a learning to `~/brain/`, ask: can this be a lint rule, script, metadata flag, or runtime check? If yes, save the note now and list the mechanism under Structural as a suggestion. See `~/brain/principles/encode-lessons-in-structure.md`.
 
 ### Brain files (`~/brain/`)
 
@@ -40,9 +40,9 @@ Principles, preferences and gotchas that hold across repos. A fact about one rep
 - Group in directories with index files using `[[wikilinks]]`.
 - No inlined content in index files.
 
-### Skill improvements (`~/.claude/skills/<skill>/`)
+### Lessons about a skill
 
-If a learning is about how a specific skill works — its process, prompts, or edge cases — propose an edit to the skill. Skills linked from my dotfiles live in a **public** repo, so an edit there is one commit away from being published. Show me the proposed wording first, and keep company, customer and project details out of it.
+Save a learning about how a skill works as a note too, `~/brain/workflow/skill-<name>.md`, or in the project's auto-memory when the skill belongs to one repo. Edit a rule or skill only when its current text is wrong, because rules win over notes. Those files live in my **public** dotfiles repo, so show me the wording first and keep company, customer and project details out of it.
 
 ### Backlog items
 
@@ -52,8 +52,8 @@ Follow-up work that can't be done during reflection — bugs, non-trivial rewrit
 
 ```
 ## Reflect Summary
-- Brain: [files created/updated, one-line each]
-- Skills: [edits proposed, one-line each]
-- Structural: [rules/scripts/checks added]
+- Saved: [notes and memories created/updated, one-line each]
+- Needs your yes: [deletions, merges, wrong rules or skills, one-line each]
+- Structural: [rules/scripts/checks suggested]
 - Todos: [follow-up items filed]
 ```
