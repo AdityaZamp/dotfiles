@@ -13,8 +13,8 @@ link() {
   ln -sfn "$src" "$dest"
 }
 
-# Personal Claude Code layer: rules, skills and agents that sit on top of each repo's own.
-for kind in rules skills agents; do
+# Personal Claude Code layer: rules, skills, agents and hooks that sit on top of each repo's own.
+for kind in rules skills agents hooks; do
   mkdir -p "$HOME/.claude/$kind"
   for src in "$DOTFILES/claude/$kind"/*; do
     [ -e "$src" ] || continue
@@ -30,6 +30,19 @@ if [ ! -e "$HOME/brain" ]; then
 fi
 # A rule that points at the index, so every session loads it without a hook.
 link "$HOME/brain/index.md" "$HOME/.claude/rules/brain-index.md"
+
+# Run /reflect when a chat ends. Merged into settings.json, because that file also holds settings from other tools.
+SETTINGS="$HOME/.claude/settings.json"
+REFLECT_HOOK='$HOME/.claude/hooks/reflect-on-exit.sh'
+[ -s "$SETTINGS" ] || echo '{}' >"$SETTINGS"
+if ! grep -qF 'hooks/reflect-on-exit.sh' "$SETTINGS"; then
+  if jq --arg cmd "$REFLECT_HOOK" '.hooks.SessionEnd += [{hooks: [{type: "command", command: $cmd}]}]' "$SETTINGS" >"$SETTINGS.tmp"; then
+    cat "$SETTINGS.tmp" >"$SETTINGS" # keeps the file's permissions
+  else
+    echo "could not add the reflect hook to settings.json"
+  fi
+  rm -f "$SETTINGS.tmp"
+fi
 
 # Superpowers plugin, so every session starts with its skills. Both commands are no-ops when already done.
 if command -v claude >/dev/null; then
