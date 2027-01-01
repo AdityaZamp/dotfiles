@@ -25,9 +25,8 @@ transcript="$(field transcript_path "$2")"
 project="$(dirname "$transcript")"
 memory="$project/memory"
 
-# Scripted runs (claude -p) are not chats. The environment can't tell: they inherit it from the chat that starts them.
-entry="$(grep -m1 '"type":"user"' "$transcript" | jq -r '.entrypoint // empty' || true)"
-[ "$entry" != "sdk-cli" ] || exit 0
+# Scripted runs (claude -p) are not chats. Only messages a person sent carry this mark.
+grep -q '"origin":{"kind":"human"' "$transcript" || exit 0
 
 # One at a time: closing a window ends many chats at once, and they share the index.
 exec 9>"$STATE/lock"
