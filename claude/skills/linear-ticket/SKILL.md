@@ -1,6 +1,6 @@
 ---
 name: linear-ticket
-description: Keep a Linear ticket in step with my coding work. Use when starting work on a feature, bug fix or change, when a PR is raised for it, or when asked which ticket the work belongs to.
+description: Keep a Linear ticket in step with my coding work. Use when starting work on a feature, bug fix or change, when a PR is raised for it, when I say a PR merged, or when asked which ticket the work belongs to.
 ---
 
 Every piece of code work I do has one Linear ticket in the **Product** team (key `PRO`), assigned to me, in the current cycle, whose status moves as the work moves. Use the Linear MCP tools (`mcp__linear__*`). Call `GetCurrentUser` once for my user id. The calls below use these exact shapes, and the server rejects others:
@@ -54,7 +54,7 @@ When step 1 found an existing ticket, record it on the branch the same way (step
 | PR raised (`gh pr create` succeeded)              | `In Review`   |
 | PR merged, confirmed on GitHub                    | `Done`        |
 
-Statuses only move forward along that table. A ticket already `In Review` stays there while I address review comments. Merging does not move the ticket by itself. When I say a PR merged, confirm it with `gh pr view <n> --json state,mergedAt`, then move every ticket it closes to `Done`.
+Statuses only move forward along that table. A ticket already `In Review` stays there while I address review comments. Merging does not move the ticket by itself. When I say a PR merged, confirm it with `gh pr view <n> --json state,mergedAt,baseRefName`, then move every ticket it closes to `Done`. Leave a ticket `In Review`, and tell me why, while another PR for it is open or while the PR has only merged into another feature branch.
 
 When the PR is raised:
 
